@@ -29,20 +29,21 @@ export interface PlatformTheme {
 }
 
 const DEFAULT_THEME: PlatformTheme = {
-  primaryColor: '#3b82f6',
-  secondaryColor: '#1d4ed8',
-  backgroundColor: '#0a0f1e',
-  surfaceColor: '#141b2e',
-  textColor: '#e8edf7',
-  mutedTextColor: '#8b97ad',
+  // Tema padrão Trevofy; o produtor personaliza pelo painel
+  primaryColor: '#8BF62A',
+  secondaryColor: '#34B818',
+  backgroundColor: '#0A1218',
+  surfaceColor: '#111C23',
+  textColor: '#F2F5F7',
+  mutedTextColor: '#8A97A0',
   logoUrl: null,
   wallpaperUrl: null,
   loginWallpaperUrl: null,
   instructorPhotoUrl: null,
   instructorName: 'Nome professor',
-  footerText: '© 2026 BLUE VISION WORKSPACE. TODOS OS DIREITOS RESERVADOS.',
+  footerText: '© 2026 TREVOFY. TODOS OS DIREITOS RESERVADOS.',
   footerSubtext: 'Plataforma Avançada de Treinamento e Carreira Técnico-Científica.',
-  memberAreaTitle: 'CATÁLOGO OFICIAL ALURADEV',
+  memberAreaTitle: 'CATÁLOGO OFICIAL TREVOFY',
   primaryDescription: 'Aprenda no seu ritmo. Evolua com prática.',
   secondaryDescription: 'Consulte abaixo somente os cursos disponíveis para sua conta, carregados diretamente da plataforma.',
   loginTitle: 'Bem-vindo de volta',
@@ -77,6 +78,9 @@ interface AuthContextValue {
   isAuthenticated: boolean;
   isLoading: boolean;
   theme: PlatformTheme;
+  // Tema noturno: modo efetivo na tela e a troca escolhida pelo membro (salva no navegador)
+  colorMode: ColorMode;
+  toggleColorMode: () => void;
   login: (credentials: LoginCredentials) => Promise<void>;
   refreshUser: () => Promise<AuthUser>;
   logout: () => void;
@@ -192,14 +196,66 @@ function readStoredTheme(): PlatformTheme {
   }
 }
 
-function applyTheme(theme: PlatformTheme) {
+// Texto legível sobre a cor primária (escuro em cores claras como o verde Trevofy, branco nas escuras)
+function readableOn(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return '#FFFFFF';
+  const n = parseInt(m[1], 16);
+  const lin = (c: number) => { const v = c / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  const darkL = 0.0318; // #143A00
+  return (L + 0.05) / (darkL + 0.05) >= 1.05 / (L + 0.05) ? '#143A00' : '#FFFFFF';
+}
+
+export type ColorMode = 'light' | 'dark';
+const COLOR_MODE_STORAGE_KEY = 'trevofy_color_mode';
+
+// Fundo/superfície/textos de cada modo. As cores de marca (primária e secundária) do produtor nunca mudam.
+const MODE_PALETTES: Record<ColorMode, Pick<PlatformTheme, 'backgroundColor' | 'surfaceColor' | 'textColor' | 'mutedTextColor'>> = {
+  light: { backgroundColor: '#F5F8F6', surfaceColor: '#FFFFFF', textColor: '#0C0F1E', mutedTextColor: '#6B7280' },
+  dark: { backgroundColor: '#0A1218', surfaceColor: '#111C23', textColor: '#F2F5F7', mutedTextColor: '#8A97A0' },
+};
+
+function isDarkColor(hex: string): boolean {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return true;
+  const n = parseInt(m[1], 16);
+  return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 128;
+}
+
+// Modo do tema do produtor (pelo fundo que ele escolheu)
+const themeMode = (theme: PlatformTheme): ColorMode => (isDarkColor(theme.backgroundColor) ? 'dark' : 'light');
+
+// A escolha do membro vale só para as cores do produtor em que foi feita:
+// se o produtor muda o tema no admin, a escolha antiga é descartada e as cores novas aparecem.
+const themeSignature = (theme: PlatformTheme) =>
+  [theme.backgroundColor, theme.surfaceColor, theme.textColor, theme.mutedTextColor].join('|').toLowerCase();
+
+interface StoredColorMode { mode: ColorMode; base: string }
+
+function readStoredColorMode(): StoredColorMode | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(COLOR_MODE_STORAGE_KEY) || 'null') as StoredColorMode | null;
+    return value && (value.mode === 'light' || value.mode === 'dark') && typeof value.base === 'string' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+// Sem escolha do membro (ou escolha igual ao modo do produtor) = cores do produtor intactas;
+// no modo oposto, troca só fundo, superfície e textos.
+function applyTheme(theme: PlatformTheme, mode: ColorMode) {
   const root = document.documentElement;
-  root.style.setProperty('--theme-primary', theme.primaryColor);
-  root.style.setProperty('--theme-secondary', theme.secondaryColor);
-  root.style.setProperty('--theme-background', theme.backgroundColor);
-  root.style.setProperty('--theme-surface', theme.surfaceColor);
-  root.style.setProperty('--theme-text', theme.textColor);
-  root.style.setProperty('--theme-muted-text', theme.mutedTextColor);
+  const colors = mode === themeMode(theme) ? theme : { ...theme, ...MODE_PALETTES[mode] };
+  root.style.setProperty('--theme-on-primary', readableOn(colors.primaryColor));
+  root.style.setProperty('--theme-primary', colors.primaryColor);
+  root.style.setProperty('--theme-secondary', colors.secondaryColor);
+  root.style.setProperty('--theme-background', colors.backgroundColor);
+  root.style.setProperty('--theme-surface', colors.surfaceColor);
+  root.style.setProperty('--theme-text', colors.textColor);
+  root.style.setProperty('--theme-muted-text', colors.mutedTextColor);
+  root.style.colorScheme = mode;
+  root.dataset.colorMode = mode;
   root.classList.add('dynamic-theme');
   // ponytail: título da aba = título cadastrado nas configs da área de membros
   document.title = theme.memberAreaTitle;
@@ -251,10 +307,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [session, setSession] = useState<AuthSession | null>(readStoredSession);
   const [theme, setTheme] = useState<PlatformTheme>(readStoredTheme);
   const [isLoading, setIsLoading] = useState(Boolean(session?.token));
+  const [storedMode, setStoredMode] = useState<StoredColorMode | null>(readStoredColorMode);
+  const preferredMode = storedMode && storedMode.base === themeSignature(theme) ? storedMode.mode : null;
+  const colorMode: ColorMode = preferredMode ?? themeMode(theme);
 
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+    applyTheme(theme, colorMode);
+  }, [theme, colorMode]);
+
+  const toggleColorMode = () => {
+    const next: StoredColorMode = { mode: colorMode === 'dark' ? 'light' : 'dark', base: themeSignature(theme) };
+    localStorage.setItem(COLOR_MODE_STORAGE_KEY, JSON.stringify(next));
+    setStoredMode(next);
+  };
 
   useEffect(() => {
     let isActive = true;
@@ -450,10 +515,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     isAuthenticated: Boolean(session?.token && session.user),
     isLoading,
     theme,
+    colorMode,
+    toggleColorMode,
     login,
     refreshUser,
     logout,
-  }), [isLoading, session, theme]);
+  }), [isLoading, session, theme, colorMode]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

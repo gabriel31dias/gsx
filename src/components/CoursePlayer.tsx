@@ -114,12 +114,12 @@ export const CoursePlayer: React.FC = () => {
 
   if (!course) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-white">
-        <Tv className="w-16 h-16 text-gray-600 mb-4 animate-pulse" />
-        <p className="text-gray-400">Nenhum curso selecionado para reprodução.</p>
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-[var(--theme-text)]">
+        <Tv className="w-16 h-16 text-[var(--theme-muted-text)] mb-4 animate-pulse" />
+        <p className="text-[var(--theme-muted-text)]">Nenhum curso selecionado para reprodução.</p>
         <button 
           onClick={() => navigateTo('home')}
-          className="mt-4 bg-indigo-600 text-white px-5 py-2.5 rounded-xl font-bold hover:bg-indigo-500 transition cursor-pointer"
+          className="mt-4 bg-[var(--theme-primary)] text-[var(--theme-on-primary)] px-5 py-2.5 rounded-xl font-bold hover:bg-[var(--theme-primary)] transition cursor-pointer"
         >
           Voltar para Home
         </button>
@@ -231,21 +231,21 @@ export const CoursePlayer: React.FC = () => {
   };
 
   return (
-    <div className="theme-background min-h-screen text-white flex flex-col lg:flex-row pb-12 animate-fadeIn text-left">
+    <div className="theme-background min-h-screen text-[var(--theme-text)] flex flex-col lg:flex-row pb-12 animate-fadeIn text-left">
       {/* LEFT AREA: Player & interactive tabs */}
       <div className="flex-1 lg:max-w-[72%] p-4 lg:p-8 space-y-6">
         
         {/* Back Link Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#1b253b]/50">
+        <div className="flex items-center justify-between pb-4 border-b border-[var(--theme-border)]/50">
           <button 
             onClick={() => navigateTo('home')}
-            className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition cursor-pointer"
+            className="flex items-center gap-2 text-xs font-bold text-[var(--theme-muted-text)] hover:text-[var(--theme-text)] transition cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-indigo-400" />
+            <ArrowLeft className="w-3.5 h-3.5 text-[var(--theme-primary)]" />
             Voltar para o Painel
           </button>
           
-          <span className="text-[10px] text-indigo-305 text-indigo-300 font-mono font-bold tracking-widest uppercase bg-indigo-500/10 px-3 py-1 rounded-md border border-indigo-500/20 shadow-sm">
+          <span className="text-[10px] text-[var(--theme-primary)] text-[var(--theme-primary)] font-mono font-bold tracking-widest uppercase bg-[var(--theme-primary)]/10 px-3 py-1 rounded-md border border-[var(--theme-primary)]/20 shadow-sm">
             {course.category}
           </span>
         </div>
@@ -253,7 +253,7 @@ export const CoursePlayer: React.FC = () => {
         {activeLesson ? (
           <div className="space-y-4">
             {/* Real media player inside the existing visual frame */}
-            <div className="relative aspect-[16/9] w-full bg-[#090d16] rounded-2xl overflow-hidden border border-[#1b253b]/80 shadow-2xl group/player">
+            <div className="relative aspect-[16/9] w-full bg-[var(--theme-surface-2)] rounded-2xl overflow-hidden border border-[var(--theme-border)]/80 shadow-2xl group/player">
               {activeLesson.videoFileUrl ? (
                 <>
                   {/* ponytail: barra o download casual (menu do player / botão direito).
@@ -317,7 +317,7 @@ export const CoursePlayer: React.FC = () => {
                       type="button"
                       onClick={() => void videoRef.current?.play()}
                       aria-label="Reproduzir aula"
-                      className="theme-primary-bg theme-primary-border absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-white shadow-2xl transition hover:scale-110 hover:brightness-110 active:scale-95 md:h-20 md:w-20"
+                      className="theme-primary-bg theme-primary-border absolute left-1/2 top-1/2 z-20 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border text-[var(--theme-on-primary)] shadow-2xl transition hover:scale-110 hover:brightness-110 active:scale-95 md:h-20 md:w-20"
                     >
                       <Play className="h-7 w-7 translate-x-0.5 fill-current md:h-9 md:w-9" />
                     </button>
@@ -333,7 +333,7 @@ export const CoursePlayer: React.FC = () => {
                   allowFullScreen
                 />
               ) : (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#090d16] overflow-hidden">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[var(--theme-surface-2)] overflow-hidden">
                   <img 
                     referrerPolicy="no-referrer"
                     src={course.coverImage} 
@@ -343,42 +343,42 @@ export const CoursePlayer: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
                   
                   <div className="z-10 text-center flex flex-col items-center max-w-lg p-6">
-                    <Tv className="h-10 w-10 text-gray-600" />
-                    <p className="mt-4 font-bold text-sm md:text-base text-gray-200">{activeLesson.title}</p>
-                    <p className="mt-1 text-[11px] text-gray-500">Esta aula ainda não possui vídeo disponível.</p>
+                    <Tv className="h-10 w-10 text-[var(--theme-muted-text)]" />
+                    <p className="mt-4 font-bold text-sm md:text-base text-[var(--theme-text)]">{activeLesson.title}</p>
+                    <p className="mt-1 text-[11px] text-[var(--theme-muted-text)]">Esta aula ainda não possui vídeo disponível.</p>
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="rounded-xl border border-[#1b253b] bg-[#0e1424] px-4 py-3">
+            <div className="rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-3">
               <div className="mb-2 flex items-center justify-between font-mono text-[10px]">
-                <span className="text-gray-400">
+                <span className="text-[var(--theme-muted-text)]">
                   {formatPlaybackTime(playbackSeconds)} / {formatPlaybackTime(mediaDurationSeconds || activeLesson.durationSeconds || 0)}
                 </span>
-                <span className="font-bold text-indigo-400">{activeLessonProgress}% assistido</span>
+                <span className="font-bold text-[var(--theme-primary)]">{activeLessonProgress}% assistido</span>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-[#090d16]">
+              <div className="h-1.5 overflow-hidden rounded-full bg-[var(--theme-surface-2)]">
                 <div
                   className="theme-gradient h-full rounded-full transition-all duration-300"
                   style={{ width: `${activeLessonProgress}%` }}
                 />
               </div>
               <div className="mt-2 flex min-h-4 items-center justify-end font-mono text-[9px] uppercase tracking-wider">
-                {progressSaveState === 'saving' && <span className="text-indigo-300">Salvando progresso...</span>}
+                {progressSaveState === 'saving' && <span className="text-[var(--theme-primary)]">Salvando progresso...</span>}
                 {progressSaveState === 'saved' && <span className="text-emerald-400">Progresso salvo</span>}
                 {progressSaveState === 'error' && <span className="text-red-400">{progressSaveError}</span>}
               </div>
             </div>
 
             {/* Video Controllers (Próxima / Anterior) */}
-            <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-3 bg-[#0e1424] p-3 rounded-2xl border border-[#1b253b]/80 shadow-md">
+            <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-3 bg-[var(--theme-surface)] p-3 rounded-2xl border border-[var(--theme-border)]/80 shadow-md">
               <button 
                 onClick={handlePrevLesson}
                 disabled={activeLessonIndex <= 0}
-                className="col-span-1 flex items-center justify-center gap-2 text-xs font-bold bg-[#121829] hover:bg-[#12182c]/80 text-white disabled:opacity-30 disabled:pointer-events-none px-3 sm:px-4 py-2 border border-[#1b253b] rounded-xl cursor-pointer transition-all"
+                className="col-span-1 flex items-center justify-center gap-2 text-xs font-bold bg-[var(--theme-surface)] hover:bg-[var(--theme-surface)]/80 text-[var(--theme-text)] disabled:opacity-30 disabled:pointer-events-none px-3 sm:px-4 py-2 border border-[var(--theme-border)] rounded-xl cursor-pointer transition-all"
               >
-                <ArrowLeft className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <ArrowLeft className="w-3.5 h-3.5 text-[var(--theme-primary)] shrink-0" />
                 <span className="inline sm:hidden">Anterior</span>
                 <span className="hidden sm:inline">Aula Anterior</span>
               </button>
@@ -389,7 +389,7 @@ export const CoursePlayer: React.FC = () => {
                 className={`col-span-2 order-first sm:order-none w-full sm:w-auto flex items-center justify-center gap-2 text-xs font-bold px-4 py-2 border rounded-xl transition-all cursor-pointer ${
                   currentProgress?.completedLessons.includes(activeLesson.id)
                   ? 'bg-emerald-600/20 border-emerald-500/30 text-emerald-400'
-                  : 'bg-white text-black border-transparent hover:bg-gray-100'
+                  : 'bg-[var(--theme-primary)] text-[var(--theme-on-primary)] border-transparent hover:brightness-95'
                 }`}
               >
                 <CheckCircle className="w-4 h-4 fill-current opacity-80 shrink-0" />
@@ -399,17 +399,17 @@ export const CoursePlayer: React.FC = () => {
               <button 
                 onClick={handleNextLesson}
                 disabled={activeLessonIndex >= allLessons.length - 1}
-                className="col-span-1 flex items-center justify-center gap-2 text-xs font-bold bg-[#121829] hover:bg-[#12182c]/80 text-white disabled:opacity-30 disabled:pointer-events-none px-3 sm:px-4 py-2 border border-[#1b253b] rounded-xl cursor-pointer transition-all"
+                className="col-span-1 flex items-center justify-center gap-2 text-xs font-bold bg-[var(--theme-surface)] hover:bg-[var(--theme-surface)]/80 text-[var(--theme-text)] disabled:opacity-30 disabled:pointer-events-none px-3 sm:px-4 py-2 border border-[var(--theme-border)] rounded-xl cursor-pointer transition-all"
               >
                 <span className="inline sm:hidden">Próxima</span>
                 <span className="hidden sm:inline">Próxima Aula</span>
-                <ArrowRight className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[var(--theme-primary)] shrink-0" />
               </button>
             </div>
 
             {/* Dynamic details section tabs */}
             <div className="space-y-4">
-              <div className="flex overflow-x-auto whitespace-nowrap scrollbar-none max-w-full border-b border-[#1b253b]/60 p-1 bg-[#0e1424] rounded-xl self-start w-full sm:w-auto shadow-md">
+              <div className="flex overflow-x-auto whitespace-nowrap scrollbar-none max-w-full border-b border-[var(--theme-border)]/60 p-1 bg-[var(--theme-surface)] rounded-xl self-start w-full sm:w-auto shadow-md">
                 {[
                   { id: 'info', label: 'Ementa' },
                   { id: 'material', label: `Materiais (${courseMaterials.length})` },
@@ -421,8 +421,8 @@ export const CoursePlayer: React.FC = () => {
                     onClick={() => setActiveTab(tab.id as any)}
                     className={`shrink-0 px-3.5 md:px-5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                       activeTab === tab.id 
-                      ? 'bg-indigo-600 text-white shadow shadow-indigo-650/30' 
-                      : 'text-gray-400 hover:text-white'
+                      ? 'bg-[var(--theme-primary)] text-[var(--theme-on-primary)] shadow' 
+                      : 'text-[var(--theme-muted-text)] hover:text-[var(--theme-text)]'
                     }`}
                   >
                     {tab.label}
@@ -432,27 +432,27 @@ export const CoursePlayer: React.FC = () => {
 
               {/* Tab: Info */}
               {activeTab === 'info' && (
-                <div className="bg-[#0e1424] p-6 rounded-2xl border border-[#1b253b]/80 leading-relaxed space-y-4 shadow-md">
-                  <h3 className="text-md font-bold text-gray-150 text-gray-200">{activeLesson.title}</h3>
-                  <p className="text-xs md:text-sm text-gray-405 text-gray-400 leading-relaxed">{activeLesson.description}</p>
+                <div className="bg-[var(--theme-surface)] p-6 rounded-2xl border border-[var(--theme-border)]/80 leading-relaxed space-y-4 shadow-md">
+                  <h3 className="text-md font-bold text-[var(--theme-text)] text-[var(--theme-text)]">{activeLesson.title}</h3>
+                  <p className="text-xs md:text-sm text-[var(--theme-muted-text)] text-[var(--theme-muted-text)] leading-relaxed">{activeLesson.description}</p>
                   
                   {/* Instructor brief panel */}
-                  <div className="flex items-center gap-3 pt-4 border-t border-[#1b253b]/50 mt-4">
+                  <div className="flex items-center gap-3 pt-4 border-t border-[var(--theme-border)]/50 mt-4">
                     {instructorPhoto || course.instructorAvatar ? (
                       <img
                         referrerPolicy="no-referrer"
                         src={instructorPhoto || course.instructorAvatar}
                         alt={theme.instructorName}
-                        className="w-10 h-10 rounded-xl object-cover border border-[#1e2a42]"
+                        className="w-10 h-10 rounded-xl object-cover border border-[var(--theme-border)]"
                       />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#1e2a42] bg-[#141c2e]">
-                        <User className="h-5 w-5 text-gray-500" />
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)]">
+                        <User className="h-5 w-5 text-[var(--theme-muted-text)]" />
                       </div>
                     )}
                     <div>
-                      <p className="text-[10px] text-gray-500 font-mono">INSTRUTOR ACADÊMICO</p>
-                      <p className="text-xs font-bold text-gray-200">{theme.instructorName}</p>
+                      <p className="text-[10px] text-[var(--theme-muted-text)] font-mono">INSTRUTOR ACADÊMICO</p>
+                      <p className="text-xs font-bold text-[var(--theme-text)]">{theme.instructorName}</p>
                     </div>
                   </div>
                 </div>
@@ -460,10 +460,10 @@ export const CoursePlayer: React.FC = () => {
 
               {/* Tab: Materials */}
               {activeTab === 'material' && (
-                <div className="bg-[#0e1424] p-6 rounded-2xl border border-[#1b253b]/80 space-y-4 shadow-md">
-                  <h3 className="text-xs font-bold text-gray-200 mb-2">Conteúdo Complementar Anexo</h3>
+                <div className="bg-[var(--theme-surface)] p-6 rounded-2xl border border-[var(--theme-border)]/80 space-y-4 shadow-md">
+                  <h3 className="text-xs font-bold text-[var(--theme-text)] mb-2">Conteúdo Complementar Anexo</h3>
                   {courseMaterials.length === 0 ? (
-                    <p className="text-xs text-gray-500 italic">Este curso não possui anexos complementares.</p>
+                    <p className="text-xs text-[var(--theme-muted-text)] italic">Este curso não possui anexos complementares.</p>
                   ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {courseMaterials.map((m) => (
@@ -473,16 +473,16 @@ export const CoursePlayer: React.FC = () => {
                           target="_blank"
                           rel="noreferrer"
                           download={m.isDownloadable ? '' : undefined}
-                          className="flex items-center justify-between p-3.5 bg-[#090d16] border border-[#1b253b] rounded-xl hover:border-indigo-500/30 transition"
+                          className="flex items-center justify-between p-3.5 bg-[var(--theme-surface-2)] border border-[var(--theme-border)] rounded-xl hover:border-[var(--theme-primary)]/30 transition"
                         >
                           <div className="flex items-center gap-3 text-xs">
-                            <div className="p-2 bg-indigo-500/10 rounded-lg text-indigo-300 border border-indigo-500/15">
+                            <div className="p-2 bg-[var(--theme-primary)]/10 rounded-lg text-[var(--theme-primary)] border border-[var(--theme-primary)]/15">
                               {m.isDownloadable ? <FileCode2 className="w-5 h-5" /> : <LinkIcon className="w-5 h-5" />}
                             </div>
-                            <span className="font-bold text-gray-300 line-clamp-1">{m.title}</span>
+                            <span className="font-bold text-[var(--theme-text)] line-clamp-1">{m.title}</span>
                           </div>
 
-                          <span className="p-1.5 rounded-lg text-gray-400 transition">
+                          <span className="p-1.5 rounded-lg text-[var(--theme-muted-text)] transition">
                             {m.isDownloadable ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                           </span>
                         </a>
@@ -494,7 +494,7 @@ export const CoursePlayer: React.FC = () => {
 
               {/* Tab: Comments Fórum */}
               {activeTab === 'comments' && (
-                <div className="bg-[#0e1424] p-6 rounded-2xl border border-[#1b253b]/80 space-y-6 shadow-md">
+                <div className="bg-[var(--theme-surface)] p-6 rounded-2xl border border-[var(--theme-border)]/80 space-y-6 shadow-md">
                   {/* Write Comment Form */}
                   <form onSubmit={handlePostComment} className="flex gap-3">
                     <input 
@@ -502,12 +502,12 @@ export const CoursePlayer: React.FC = () => {
                       value={commentText}
                       onChange={(e) => setCommentText(e.target.value)}
                       placeholder="Tire suas dúvidas ou comente com os professores sobre a aula..."
-                      className="flex-1 bg-[#090d16] border border-[#1b253b] rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"
+                      className="flex-1 bg-[var(--theme-surface-2)] border border-[var(--theme-border)] rounded-xl px-4 py-2.5 text-xs text-[var(--theme-text)] focus:outline-none focus:border-[var(--theme-primary)]"
                     />
                     <button
                       type="submit"
                       disabled={commentSending || !commentText.trim()}
-                      className="bg-indigo-600 hover:bg-indigo-500 hover:scale-102 transition text-white px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border border-indigo-400/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                      className="bg-[var(--theme-primary)] hover:bg-[var(--theme-primary)] hover:scale-102 transition text-[var(--theme-on-primary)] px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer border border-[var(--theme-primary)]/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
                     >
                       <Send className="w-3.5 h-3.5" />
                       {commentSending ? 'Postando...' : 'Postar'}
@@ -521,10 +521,10 @@ export const CoursePlayer: React.FC = () => {
                   {/* Comment List */}
                   <div className="space-y-4 max-h-[400px] overflow-y-auto pr-1">
                     {activeLesson.comments.length === 0 ? (
-                      <p className="text-xs text-gray-500 italic text-center py-4">Nenhum comentário nesta turma ainda. Publique uma dúvida!</p>
+                      <p className="text-xs text-[var(--theme-muted-text)] italic text-center py-4">Nenhum comentário nesta turma ainda. Publique uma dúvida!</p>
                     ) : (
                       activeLesson.comments.map(c => (
-                        <div key={c.id} className="p-3.5 bg-[#090d16]/40 rounded-xl border border-[#1b253b] space-y-1 text-left">
+                        <div key={c.id} className="p-3.5 bg-[var(--theme-surface-2)]/40 rounded-xl border border-[var(--theme-border)] space-y-1 text-left">
                           <div className="flex items-center gap-2 mb-1 justify-between">
                             <div className="flex items-center gap-2">
                               <img 
@@ -533,11 +533,11 @@ export const CoursePlayer: React.FC = () => {
                                 alt={c.userName} 
                                 className="w-5.5 h-5.5 rounded-lg object-cover"
                               />
-                              <span className="text-xs font-bold text-gray-200">{c.userName}</span>
+                              <span className="text-xs font-bold text-[var(--theme-text)]">{c.userName}</span>
                             </div>
-                            <span className="text-[9px] text-[#818cf8] font-mono">{c.date}</span>
+                            <span className="text-[9px] text-[var(--theme-primary)] font-mono">{c.date}</span>
                           </div>
-                          <p className="text-xs text-gray-400 pl-8 leading-relaxed whitespace-pre-wrap">{c.content}</p>
+                          <p className="text-xs text-[var(--theme-muted-text)] pl-8 leading-relaxed whitespace-pre-wrap">{c.content}</p>
                         </div>
                       ))
                     )}
@@ -547,7 +547,7 @@ export const CoursePlayer: React.FC = () => {
 
               {/* Tab: Testes do curso (backend: /api/v1/quizzes) */}
               {activeTab === 'quiz' && (
-                <div className="bg-[#0e1424] p-6 rounded-2xl border border-[#1b253b]/80 shadow-md">
+                <div className="bg-[var(--theme-surface)] p-6 rounded-2xl border border-[var(--theme-border)]/80 shadow-md">
                   <QuizzesArea courseId={course.id} />
                 </div>
               )}
@@ -555,33 +555,33 @@ export const CoursePlayer: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="text-center py-10 text-gray-500 italic text-sm">Estrutura de aulas vazia ou buscando...</div>
+          <div className="text-center py-10 text-[var(--theme-muted-text)] italic text-sm">Estrutura de aulas vazia ou buscando...</div>
         )}
 
       </div>
 
       {/* RIGHT SIDEBAR: Alura Course Syllabus Index, progress tracker */}
-      <div className="w-full lg:w-[28%] bg-[#090d16] border-t lg:border-t-0 lg:border-l border-[#1b253b]/70 p-4 lg:p-6 space-y-6">
+      <div className="w-full lg:w-[28%] bg-[var(--theme-surface-2)] border-t lg:border-t-0 lg:border-l border-[var(--theme-border)]/70 p-4 lg:p-6 space-y-6">
         
         {/* Course Card Summary */}
         <div className="space-y-3 text-left">
-          <h3 className="font-extrabold text-[15px] text-gray-100 uppercase tracking-tight line-clamp-1">{course.title}</h3>
-          <p className="text-[11px] text-gray-500">Turma preparada por {course.instructor}</p>
+          <h3 className="font-extrabold text-[15px] text-[var(--theme-text)] uppercase tracking-tight line-clamp-1">{course.title}</h3>
+          <p className="text-[11px] text-[var(--theme-muted-text)]">Turma preparada por {course.instructor}</p>
 
           {/* Module progress card */}
-          <div className="bg-[#0e1424] p-4 rounded-xl border border-[#1b253b]/80 shadow shadow-indigo-500/5">
-            <div className="flex border-b border-[#1b253b]/60 pb-3 mb-3 items-center justify-between text-[11px] font-mono">
-              <span className="font-semibold text-gray-400">Seu Progresso de Trilha</span>
-              <span className="text-indigo-400 font-bold">{progressPercentage}%</span>
+          <div className="bg-[var(--theme-surface)] p-4 rounded-xl border border-[var(--theme-border)]/80 shadow">
+            <div className="flex border-b border-[var(--theme-border)]/60 pb-3 mb-3 items-center justify-between text-[11px] font-mono">
+              <span className="font-semibold text-[var(--theme-muted-text)]">Seu Progresso de Trilha</span>
+              <span className="text-[var(--theme-primary)] font-bold">{progressPercentage}%</span>
             </div>
             <div className="space-y-2">
-              <div className="w-full bg-[#090d16] h-1.5 rounded-full overflow-hidden">
+              <div className="w-full bg-[var(--theme-surface-2)] h-1.5 rounded-full overflow-hidden">
                 <div 
                   className="theme-gradient h-full rounded-full transition-all duration-500"
                   style={{ width: `${progressPercentage}%` }}
                 />
               </div>
-              <p className="text-[10px] text-gray-500 flex justify-between pr-1">
+              <p className="text-[10px] text-[var(--theme-muted-text)] flex justify-between pr-1">
                 <span>{completedCount} de {totalLessonsCount} aulas completadas</span>
               </p>
             </div>
@@ -591,14 +591,14 @@ export const CoursePlayer: React.FC = () => {
           {isCourseFullyCompleted ? (
             <button
               onClick={() => setShowCertificate(true)}
-              className="theme-gradient w-full text-white font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg border-none hover:-translate-y-0.5 transition-all duration-200"
+              className="theme-gradient w-full text-[var(--theme-on-primary)] font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-lg border-none hover:-translate-y-0.5 transition-all duration-200"
             >
               <Award className="w-4 h-4 animate-spin-slow" />
               EMITIR DIPLOMA DIGITAL
             </button>
           ) : (
-            <div className="p-3.5 bg-[#0e1424]/40 border border-[#1b253b] rounded-xl text-[10px] text-gray-550 text-gray-400 flex items-start gap-2 select-none leading-relaxed">
-              <Award className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+            <div className="p-3.5 bg-[var(--theme-surface)]/40 border border-[var(--theme-border)] rounded-xl text-[10px] text-[var(--theme-muted-text)] text-[var(--theme-muted-text)] flex items-start gap-2 select-none leading-relaxed">
+              <Award className="w-4 h-4 text-[var(--theme-primary)] mt-0.5 shrink-0" />
               <span>Conclua absolutamente 100% das aulas para publicar o diploma digital verificado de especialização técnica desta turma.</span>
             </div>
           )}
@@ -606,29 +606,29 @@ export const CoursePlayer: React.FC = () => {
 
         {/* Modules Syllabus List */}
         <div className="space-y-4 text-left">
-          <h4 className="font-extrabold text-[10px] text-gray-400 tracking-wider uppercase border-b border-[#1b253b]/50 pb-2.5 font-mono">Indexador de Ementas</h4>
+          <h4 className="font-extrabold text-[10px] text-[var(--theme-muted-text)] tracking-wider uppercase border-b border-[var(--theme-border)]/50 pb-2.5 font-mono">Indexador de Ementas</h4>
           
           <div className="space-y-2 max-h-[60vh] overflow-y-auto pr-1">
             {course.modules.map((mod, index) => {
               const isExpanded = expandedModules[mod.id];
               return (
-                <div key={mod.id} className="bg-[#0e1424] rounded-xl overflow-hidden border border-[#1b253b]">
+                <div key={mod.id} className="bg-[var(--theme-surface)] rounded-xl overflow-hidden border border-[var(--theme-border)]">
                   
                   {/* Module Toggle Anchor Header */}
                   <button
                     onClick={() => toggleModule(mod.id)}
-                    className="w-full bg-[#090d16]/50 hover:bg-[#090d16] px-3.5 py-3 flex items-center justify-between text-left cursor-pointer transition-all border-none"
+                    className="w-full bg-[var(--theme-surface-2)]/50 hover:bg-[var(--theme-surface-2)] px-3.5 py-3 flex items-center justify-between text-left cursor-pointer transition-all border-none"
                   >
                     <div className="flex-1 pr-2">
-                      <span className="text-[9px] text-[#818cf8] font-bold uppercase tracking-wider block font-mono">MÓDULO {index + 1}</span>
-                      <h5 className="font-bold text-xs text-gray-200 line-clamp-1 mt-0.5">{mod.title}</h5>
+                      <span className="text-[9px] text-[var(--theme-primary)] font-bold uppercase tracking-wider block font-mono">MÓDULO {index + 1}</span>
+                      <h5 className="font-bold text-xs text-[var(--theme-text)] line-clamp-1 mt-0.5">{mod.title}</h5>
                     </div>
-                    {isExpanded ? <ChevronUp className="w-4 h-4 text-gray-500 shrink-0" /> : <ChevronDown className="w-4 h-4 text-gray-500 shrink-0" />}
+                    {isExpanded ? <ChevronUp className="w-4 h-4 text-[var(--theme-muted-text)] shrink-0" /> : <ChevronDown className="w-4 h-4 text-[var(--theme-muted-text)] shrink-0" />}
                   </button>
 
                   {/* Lessons in module */}
                   {isExpanded && (
-                    <div className="p-2 space-y-1.5 border-t border-[#1b253b] bg-[#0c1221]" id={`mod-list-${mod.id}`}>
+                    <div className="p-2 space-y-1.5 border-t border-[var(--theme-border)] bg-[var(--theme-surface-2)]" id={`mod-list-${mod.id}`}>
                       {mod.lessons.map(les => {
                         const isSelected = les.id === activeLessonId;
                         const isDone = currentProgress?.completedLessons.includes(les.id);
@@ -640,28 +640,28 @@ export const CoursePlayer: React.FC = () => {
                             onClick={() => navigateTo('learning', course.id, les.id)}
                             className={`w-full p-2.5 rounded-xl flex items-center justify-between cursor-pointer transition text-left group ${
                               isSelected 
-                              ? 'bg-indigo-500/10 border-l-4 border-indigo-500 text-white' 
-                              : 'hover:bg-white/5 text-gray-400'
+                              ? 'bg-[var(--theme-primary)]/10 border-l-4 border-[var(--theme-primary)] text-[var(--theme-text)]' 
+                              : 'hover:bg-white/5 text-[var(--theme-muted-text)]'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 flex-1 pr-2">
                               {isDone ? (
                                 <CheckCircle className="w-4 h-4 text-emerald-500 fill-emerald-500/10 shrink-0 select-none" />
                               ) : isSelected ? (
-                                <Circle className="w-4 h-4 text-indigo-400 shrink-0 select-none" />
+                                <Circle className="w-4 h-4 text-[var(--theme-primary)] shrink-0 select-none" />
                               ) : (
-                                <Circle className="w-4 h-4 text-gray-600 group-hover:text-gray-400 shrink-0 select-none" />
+                                <Circle className="w-4 h-4 text-[var(--theme-muted-text)] group-hover:text-[var(--theme-muted-text)] shrink-0 select-none" />
                               )}
                               
                               <div className="text-xs">
-                                <p className={`font-medium line-clamp-2 ${isSelected ? 'text-indigo-305 text-indigo-300 font-bold' : 'text-gray-300'}`}>{les.title}</p>
-                                <div className="mt-1 flex items-center justify-between gap-3 font-mono text-[9px] text-gray-500">
+                                <p className={`font-medium line-clamp-2 ${isSelected ? 'text-[var(--theme-primary)] text-[var(--theme-primary)] font-bold' : 'text-[var(--theme-text)]'}`}>{les.title}</p>
+                                <div className="mt-1 flex items-center justify-between gap-3 font-mono text-[9px] text-[var(--theme-muted-text)]">
                                   <span>{les.duration}</span>
-                                  <span className={lessonProgressPercentage > 0 ? 'text-indigo-400' : ''}>
+                                  <span className={lessonProgressPercentage > 0 ? 'text-[var(--theme-primary)]' : ''}>
                                     {lessonProgressPercentage}%
                                   </span>
                                 </div>
-                                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#090d16]">
+                                <div className="mt-1 h-1 overflow-hidden rounded-full bg-[var(--theme-surface-2)]">
                                   <div
                                     className={`h-full rounded-full transition-all duration-300 ${
                                       isDone ? 'bg-emerald-500' : 'theme-primary-bg'

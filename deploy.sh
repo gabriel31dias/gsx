@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-DEPLOY_DIR="/var/www/member.bluevisionsolucoes.com.br"
+DEPLOY_DIR="${DEPLOY_DIR:-/var/www/member.trevofy.io}"
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cd "$PROJECT_DIR"

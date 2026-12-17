@@ -1,18 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 :root {
-  --theme-primary: #3b82f6;
-  --theme-secondary: #1d4ed8;
-  --theme-background: #0a0f1e;
-  --theme-surface: #141b2e;
-  --theme-text: #e8edf7;
-  --theme-muted-text: #8b97ad;
+  /* Tema padrão Trevofy (o produtor pode personalizar no painel; as 6 cores vêm da API) */
+  --theme-primary: #8BF62A;
+  --theme-secondary: #34B818;
+  --theme-background: #0A1218;
+  --theme-surface: #111C23;
+  --theme-text: #F2F5F7;
+  --theme-muted-text: #8A97A0;
+  /* Calculada pela luminância da primária (AuthContext) */
+  --theme-on-primary: #143A00;
+
+  /* Derivados: acompanham as cores personalizadas */
+  --theme-surface-2: color-mix(in srgb, var(--theme-surface) 55%, var(--theme-background));
+  --theme-surface-3: color-mix(in srgb, var(--theme-text) 6%, var(--theme-surface));
+  --theme-border: color-mix(in srgb, var(--theme-text) 9%, transparent);
+  --theme-primary-soft: color-mix(in srgb, var(--theme-primary) 12%, transparent);
+  /* Primária legível como texto/ícone sobre o fundo (escurece no tema claro, clareia no escuro) */
+  --theme-accent-text: color-mix(in srgb, var(--theme-primary) 72%, var(--theme-text));
+  /* Banner "continue estudando": verde-escuro derivado da cor secundária do produtor */
+  --theme-hero-bg: color-mix(in srgb, var(--theme-secondary) 6%, #072520);
+  --theme-hero-bg-2: color-mix(in srgb, var(--theme-secondary) 10%, #0F4537);
 }
 
 html {
@@ -63,13 +77,13 @@ body {
 }
 
 .theme-gradient {
-  background-image: linear-gradient(90deg, var(--theme-primary), var(--theme-secondary));
+  /* Flat (padrão Trevofy): cor primária sólida */
+  background-color: var(--theme-primary);
+  color: var(--theme-on-primary);
 }
 
 .theme-gradient-text {
-  background-image: linear-gradient(90deg, var(--theme-primary), var(--theme-secondary));
-  background-clip: text;
-  color: transparent;
+  color: var(--theme-primary);
 }
 
 .theme-glow-primary {
@@ -80,112 +94,6 @@ body {
   background-color: var(--theme-secondary);
 }
 
-/*
- * Compatibility layer for the existing design system. It maps the original
- * dark palette to the six owner-configurable theme tokens.
- */
-.dynamic-theme .bg-\[\#070a13\],
-.dynamic-theme .bg-\[\#09090b\] {
-  background-color: var(--theme-background) !important;
-}
-
-.dynamic-theme [class*="bg-[#070a13]"],
-.dynamic-theme [class*="bg-[#09090b]"] {
-  background-color: var(--theme-background) !important;
-}
-
-.dynamic-theme .bg-\[\#090d16\],
-.dynamic-theme .bg-\[\#090c15\],
-.dynamic-theme .bg-\[\#0a0e19\],
-.dynamic-theme .bg-\[\#0b101e\],
-.dynamic-theme .bg-\[\#0c1221\] {
-  background-color: color-mix(in srgb, var(--theme-surface) 72%, var(--theme-background)) !important;
-}
-
-.dynamic-theme [class*="bg-[#090d16]"],
-.dynamic-theme [class*="bg-[#090c15]"],
-.dynamic-theme [class*="bg-[#0a0e19]"],
-.dynamic-theme [class*="bg-[#0b101e]"],
-.dynamic-theme [class*="bg-[#0c1221]"] {
-  background-color: color-mix(in srgb, var(--theme-surface) 72%, var(--theme-background)) !important;
-}
-
-.dynamic-theme .bg-\[\#0e1424\],
-.dynamic-theme .bg-\[\#0e1626\],
-.dynamic-theme .bg-\[\#0f1626\],
-.dynamic-theme .bg-\[\#121215\],
-.dynamic-theme .bg-\[\#121829\],
-.dynamic-theme .bg-\[\#12192c\],
-.dynamic-theme .bg-\[\#12192d\] {
-  background-color: var(--theme-surface) !important;
-}
-
-.dynamic-theme [class*="bg-[#0e1424]"],
-.dynamic-theme [class*="bg-[#0e1626]"],
-.dynamic-theme [class*="bg-[#0f1626]"],
-.dynamic-theme [class*="bg-[#121215]"],
-.dynamic-theme [class*="bg-[#121829]"],
-.dynamic-theme [class*="bg-[#12192c]"],
-.dynamic-theme [class*="bg-[#12192d]"] {
-  background-color: var(--theme-surface) !important;
-}
-
-.dynamic-theme .text-white,
-.dynamic-theme .text-gray-100,
-.dynamic-theme .text-gray-150,
-.dynamic-theme .text-gray-200,
-.dynamic-theme .text-gray-205,
-.dynamic-theme .text-gray-300,
-.dynamic-theme .text-gray-305 {
-  color: var(--theme-text) !important;
-}
-
-.dynamic-theme .text-gray-350,
-.dynamic-theme .text-gray-400,
-.dynamic-theme .text-gray-405,
-.dynamic-theme .text-gray-450,
-.dynamic-theme .text-gray-455,
-.dynamic-theme .text-gray-500,
-.dynamic-theme .text-gray-550,
-.dynamic-theme .text-gray-600 {
-  color: var(--theme-muted-text) !important;
-}
-
-.dynamic-theme .border-\[\#1b253b\],
-.dynamic-theme .border-\[\#1a2333\],
-.dynamic-theme .border-\[\#1b263b\],
-.dynamic-theme .border-\[\#1e2a42\],
-.dynamic-theme .border-\[\#202b42\] {
-  border-color: color-mix(in srgb, var(--theme-muted-text) 25%, transparent) !important;
-}
-
-.dynamic-theme [class*="border-[#1b253b]"],
-.dynamic-theme [class*="border-[#1a2333]"],
-.dynamic-theme [class*="border-[#1b263b]"],
-.dynamic-theme [class*="border-[#1e2a42]"],
-.dynamic-theme [class*="border-[#202b42]"] {
-  border-color: color-mix(in srgb, var(--theme-muted-text) 25%, transparent) !important;
-}
-
-.dynamic-theme .bg-indigo-600,
-.dynamic-theme .bg-indigo-500 {
-  background-color: var(--theme-primary) !important;
-}
-
-.dynamic-theme .text-indigo-300,
-.dynamic-theme .text-indigo-400 {
-  color: var(--theme-primary) !important;
-}
-
-.dynamic-theme .border-indigo-500 {
-  border-color: var(--theme-primary) !important;
-}
-
-.dynamic-theme .bg-purple-500,
-.dynamic-theme .bg-purple-600 {
-  background-color: var(--theme-secondary) !important;
-}
-
 /* Custom premium scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
@@ -193,11 +101,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090c15;
+  background: var(--theme-background);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #232a3f;
+  background: var(--theme-surface-3);
   border-radius: 99px;
 }
 
@@ -225,8 +133,8 @@ body {
 
 .login-grid {
   background-image:
-    linear-gradient(rgba(129, 140, 248, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(129, 140, 248, 0.035) 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--theme-primary) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--theme-primary) 5%, transparent) 1px, transparent 1px);
   background-size: 42px 42px;
   mask-image: linear-gradient(to bottom, black, transparent 85%);
 }

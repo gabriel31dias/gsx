@@ -31,7 +31,7 @@ interface PlatformContextProps {
   coursesError: string | null;
   lessonsLoadingCourseId: string | null;
   lessonsError: string | null;
-  activeScreen: 'home' | 'learning' | 'profile' | 'admin' | 'ranking' | 'live' | 'plans' | 'quizzes' | 'achievements';
+  activeScreen: 'home' | 'favorites' | 'learning' | 'profile' | 'admin' | 'ranking' | 'live' | 'plans' | 'quizzes' | 'achievements';
   activeCourseId: string | null;
   activeLessonId: string | null;
   refreshCourses: () => Promise<void>;
@@ -45,7 +45,7 @@ interface PlatformContextProps {
   refreshBilling: () => Promise<void>;
 
   // Navigation & View Actions
-  navigateTo: (screen: 'home' | 'learning' | 'profile' | 'admin' | 'ranking' | 'live' | 'plans' | 'quizzes' | 'achievements', courseId?: string | null, lessonId?: string | null) => void;
+  navigateTo: (screen: 'home' | 'favorites' | 'learning' | 'profile' | 'admin' | 'ranking' | 'live' | 'plans' | 'quizzes' | 'achievements', courseId?: string | null, lessonId?: string | null) => void;
   
   // User Actions
   updateProfile: (name: string, email: string, avatar: string) => void;
@@ -86,6 +86,9 @@ interface ApiCourse {
   description: string;
   photo_url: string | null;
   total_lessons: number;
+  lessons_count?: number;
+  duration_minutes?: number;
+  next_lesson?: { id: string | number; title: string; position: number } | null;
   has_access?: boolean;
   plans?: { id: number; name: string }[];
   materials?: { id: number; title: string; url: string; is_downloadable: boolean }[];
@@ -213,7 +216,8 @@ const mapApiCourse = (course: ApiCourse, index: number): Course => ({
   description: course.description,
   // ponytail: nome real vem do tema (theme.instructorName); isto é só fallback de busca
   instructor: 'Nome professor',
-  duration: 'Acesso sob demanda',
+  duration: formatCourseDuration(course.duration_minutes),
+  durationMinutes: course.duration_minutes ?? 0,
   category: 'Desenvolvimento',
   coverImage: course.photo_url
     ? `${API_BASE_URL}${course.photo_url}`
@@ -222,7 +226,10 @@ const mapApiCourse = (course: ApiCourse, index: number): Course => ({
   rating: 4.8,
   isTrending: index === 0,
   isPopular: true,
-  totalLessons: course.total_lessons,
+  totalLessons: course.lessons_count ?? course.total_lessons,
+  nextLesson: course.next_lesson
+    ? { id: String(course.next_lesson.id), title: course.next_lesson.title, position: course.next_lesson.position }
+    : null,
   isLocked: course.has_access === false,
   requiredPlans: (course.plans ?? []).map((plan) => ({ id: String(plan.id), name: plan.name })),
   materials: (course.materials ?? []).map((material) => ({
@@ -266,6 +273,15 @@ const assetUrl = (url: string | null) => {
   return normalized.startsWith('/') ? `${API_BASE_URL}${normalized}` : normalized;
 };
 
+// Duração total do curso: "45min", "1h", "1h 20min"
+const formatCourseDuration = (minutes?: number) => {
+  if (!minutes || minutes <= 0) return '';
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (!h) return `${m}min`;
+  return m ? `${h}h ${String(m).padStart(2, '0')}min` : `${h}h`;
+};
+
 const formatLessonDuration = (minutes: number) => {
   if (minutes <= 0) return 'Duração não informada';
   return `${minutes} min`;
@@ -279,7 +295,7 @@ const INITIAL_BADGES: Badge[] = [
   { id: 'first_step', title: 'Primeiro Passo', description: 'Assistiu à primeira aula do curso', iconName: 'Compass' },
   { id: 'quiz_master', title: 'Mestre dos Testes', description: 'Passou de primeira em um quiz de módulo', iconName: 'Award' },
   { id: 'graduated', title: 'Diplomado', description: 'Emitiu o seu primeiro certificado', iconName: 'GraduationCap' },
-  { id: 'marathoner', title: 'Maratonista AluraFlix', description: 'Assistiu a 5 aulas seguidas', iconName: 'Zap' },
+  { id: 'marathoner', title: 'Maratonista Trevofy', description: 'Assistiu a 5 aulas seguidas', iconName: 'Zap' },
   { id: 'financial_backer', title: 'Assinante Premium', description: 'Assinou um plano de estudos na plataforma', iconName: 'Sparkles' }
 ];
 
@@ -402,7 +418,7 @@ export const PlatformProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   });
 
   // UI routing helper
-  const [activeScreen, setActiveScreen] = useState<'home' | 'learning' | 'profile' | 'admin' | 'ranking' | 'live' | 'plans' | 'quizzes' | 'achievements'>('home');
+  const [activeScreen, setActiveScreen] = useState<'home' | 'favorites' | 'learning' | 'profile' | 'admin' | 'ranking' | 'live' | 'plans' | 'quizzes' | 'achievements'>('home');
   const [activeCourseId, setActiveCourseId] = useState<string | null>(null);
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
 

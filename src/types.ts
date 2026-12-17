@@ -77,6 +77,9 @@ export interface Course {
   isTrending?: boolean;
   isPopular?: boolean;
   totalLessons?: number;
+  durationMinutes?: number;
+  // Próxima aula não concluída pelo membro (null = concluiu todas)
+  nextLesson?: { id: string; title: string; position: number } | null;
   isLocked?: boolean;
   materials?: { id: string; title: string; url: string; isDownloadable: boolean }[];
   requiredPlans?: { id: string; name: string }[];

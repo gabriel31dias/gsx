@@ -1,35 +1,14 @@
-import React, { useState } from 'react';
-import { Search, Sparkles, BookOpen, ShieldCheck, BarChart3 } from 'lucide-react';
+import React from 'react';
+import { PlayCircle, Play, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-interface HeroBannerProps {
-  onSearchChange: (query: string) => void;
-}
-
-const DEFAULT_MEMBER_WALLPAPER = '/default-member-wallpaper.jpg';
+import { Course } from '../types';
 
 const ALLOWED_HTML_TAGS = new Set([
-  'A',
-  'B',
-  'BR',
-  'EM',
-  'H1',
-  'H2',
-  'H3',
-  'H4',
-  'H5',
-  'H6',
-  'I',
-  'LI',
-  'OL',
-  'P',
-  'SPAN',
-  'STRONG',
-  'U',
-  'UL',
+  'A', 'B', 'BR', 'EM', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'I', 'LI', 'OL', 'P', 'SPAN', 'STRONG', 'U', 'UL',
 ]);
 
-const sanitizeHtml = (html: string) => {
+// Os textos do produtor (descrições) aceitam HTML simples; o resto é removido.
+export const sanitizeHtml = (html: string) => {
   const documentFragment = new DOMParser().parseFromString(html, 'text/html');
 
   documentFragment.body.querySelectorAll('*').forEach((element) => {
@@ -62,93 +41,159 @@ const sanitizeHtml = (html: string) => {
   return documentFragment.body.innerHTML;
 };
 
-export const HeroBanner: React.FC<HeroBannerProps> = ({ onSearchChange }) => {
-  const [searchVal, setSearchVal] = useState('');
-  const { theme } = useAuth();
-  const wallpaper = theme.wallpaperUrl || DEFAULT_MEMBER_WALLPAPER;
+// Pinheiro simples (3 camadas) com base em (x, y) e altura h
+const pine = (x: number, y: number, h: number) => {
+  const w = h * 0.42;
+  return [0, 0.3, 0.58].map((t) => {
+    const top = y - h + h * t * 0.85;
+    const bottom = y - h * (0.42 - t * 0.7) * 0.6 - (0.58 - t) * h * 0.4;
+    const half = w * (0.45 + t * 0.55);
+    return `M${x} ${top} L${x + half} ${bottom} L${x - half} ${bottom} Z`;
+  }).join(' ') + ` M${x - 1.5} ${y} h3 v-${h * 0.22} h-3 Z`;
+};
 
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchVal(e.target.value);
-    onSearchChange(e.target.value);
-  };
+const mix = (pct: number, base: string) => `color-mix(in srgb, var(--theme-secondary) ${pct}%, ${base})`;
+
+// Paisagem do banner: tons derivados da cor secundária do tema
+const Landscape: React.FC = () => {
+  const backTrees = [[548, 236, 46], [566, 240, 38], [585, 238, 44], [700, 230, 50], [718, 236, 40]];
+  const frontTrees = [[610, 270, 58], [632, 272, 70], [655, 270, 52], [676, 274, 64], [722, 270, 80], [742, 274, 60]];
+  return (
+    <svg viewBox="0 0 740 270" preserveAspectRatio="xMaxYMax slice" className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <defs>
+        <radialGradient id="tv-hero-glow" cx="0.75" cy="0.3" r="0.55">
+          <stop offset="0" style={{ stopColor: mix(12, '#DDEFC4'), stopOpacity: 0.32 }} />
+          <stop offset="1" style={{ stopColor: mix(8, '#0A3A2A'), stopOpacity: 0 }} />
+        </radialGradient>
+        <linearGradient id="tv-hero-fade" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0.28" style={{ stopColor: 'var(--theme-hero-bg)', stopOpacity: 1 }} />
+          <stop offset="0.62" style={{ stopColor: 'var(--theme-hero-bg)', stopOpacity: 0 }} />
+        </linearGradient>
+      </defs>
+      <rect width="740" height="270" fill="url(#tv-hero-glow)" />
+      <circle cx="560" cy="86" r="40" style={{ fill: mix(10, '#EEF3D2') }} />
+      <g fill="none" strokeWidth="2.2" strokeLinecap="round" style={{ stroke: mix(6, '#0B2A20') }}>
+        <path d="M455 42 q6 -6 12 0 q6 -6 12 0" />
+        <path d="M480 54 q5 -5 10 0 q5 -5 10 0" />
+        <path d="M502 34 q5 -5 10 0 q5 -5 10 0" />
+      </g>
+      <path d="M380 270 L470 150 L530 200 L600 110 L700 190 L740 160 L740 270 Z" style={{ fill: mix(10, '#2C6E57') }} opacity="0.9" />
+      <path d="M330 270 L430 190 L500 225 L590 160 L690 230 L740 205 L740 270 Z" style={{ fill: mix(12, '#1F5E47') }} />
+      <g style={{ fill: mix(6, '#0F4434') }}>
+        {backTrees.map(([x, y, h]) => <path key={`b${x}`} d={pine(x, y, h)} />)}
+      </g>
+      <path d="M430 270 C520 215 600 190 660 140 L740 150 L740 270 Z" style={{ fill: mix(28, '#3E9A4E') }} />
+      <path
+        d="M688 150 C676 175 626 182 640 205 C652 225 600 236 560 270"
+        fill="none"
+        strokeWidth="9"
+        strokeLinecap="round"
+        style={{ stroke: mix(18, '#D6ECB2') }}
+        opacity="0.9"
+      />
+      <line x1="642" y1="148" x2="642" y2="70" strokeWidth="2.5" style={{ stroke: mix(10, '#1A2A22') }} />
+      <path d="M643 72 L676 78 L668 86 L676 94 L643 90 Z" style={{ fill: 'var(--theme-primary)' }} />
+      <g style={{ fill: mix(4, '#0A3326') }}>
+        {frontTrees.map(([x, y, h]) => <path key={`f${x}`} d={pine(x, y, h)} />)}
+      </g>
+      <rect width="740" height="270" fill="url(#tv-hero-fade)" />
+    </svg>
+  );
+};
+
+interface HeroBannerProps {
+  // Curso em andamento para "Continue estudando"; sem ele, mostra o texto de boas-vindas do produtor
+  course: Course | null;
+  onContinue: (course: Course) => void;
+  opening?: boolean;
+}
+
+export const HeroBanner: React.FC<HeroBannerProps> = ({ course, onContinue, opening = false }) => {
+  const { theme } = useAuth();
+  const total = course?.totalLessons ?? 0;
+  const done = Math.min(course?.apiProgress?.completedLessons ?? 0, total || Infinity);
+  const percent = Math.min(Math.max(Math.round(course?.apiProgress?.percentage ?? 0), 0), 100);
+  const position = course?.nextLesson?.position ?? Math.min(done + 1, total || 1);
 
   return (
-    <section className="relative w-full overflow-hidden bg-gradient-to-b from-[#0e1628] via-[#090d16] to-[#09090b] border-b border-[#1b253b]/65 text-white">
-      <img
-        src={wallpaper}
-        alt=""
-        className="absolute inset-0 z-0 h-full w-full object-cover opacity-55"
-        referrerPolicy="no-referrer"
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 z-0 bg-gradient-to-r from-[#090d16] via-[#090d16]/85 to-[#090d16]/55" />
-      <div className="absolute inset-0 z-0 bg-gradient-to-b from-[#0e1628]/65 via-transparent to-[#09090b]/90" />
-      {/* Background Cover Overlay Decorative Vector Mesh */}
-      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none">
-        <div className="theme-glow-primary absolute -top-40 -left-40 w-96 h-96 rounded-full mix-blend-screen filter blur-[120px] opacity-40 animate-pulse" />
-        <div className="theme-glow-secondary absolute -bottom-40 -right-4 w-96 h-96 rounded-full mix-blend-screen filter blur-[120px] opacity-40 animate-pulse" />
-      </div>
+    <section
+      className="relative isolate min-h-[268px] overflow-hidden rounded-[20px] text-white"
+      style={{ background: 'linear-gradient(115deg, var(--theme-hero-bg) 0%, var(--theme-hero-bg) 45%, var(--theme-hero-bg-2) 100%)' }}
+    >
+      {theme.wallpaperUrl ? (
+        <>
+          <img
+            src={theme.wallpaperUrl}
+            alt=""
+            referrerPolicy="no-referrer"
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 h-full w-full object-cover md:w-[68%]"
+          />
+          <div
+            className="absolute inset-0"
+            style={{ background: 'linear-gradient(90deg, var(--theme-hero-bg) 32%, color-mix(in srgb, var(--theme-hero-bg) 55%, transparent) 62%, transparent 100%)' }}
+          />
+        </>
+      ) : (
+        <div className="absolute inset-0 opacity-40 md:opacity-100">
+          <Landscape />
+        </div>
+      )}
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-10 py-12 md:py-20 relative z-10">
-        <div className="grid grid-cols-1 gap-8 md:gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-6 text-left lg:col-span-7">
-            
-            {/* Spotlight Label Badge */}
-            <div className="flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/35 px-3 py-1 rounded-full text-xs font-bold text-indigo-300 backdrop-blur-md shadow-md w-fit">
-              <Sparkles className="w-4 h-4 text-indigo-400" />
-              <span>{theme.memberAreaTitle}</span>
+      <div className="relative z-10 flex min-h-[268px] max-w-[500px] flex-col justify-center p-7 md:p-9">
+        {course ? (
+          <>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--theme-primary)]">
+              <PlayCircle className="h-[18px] w-[18px]" strokeWidth={2} />
+              Continue estudando
+            </p>
+            <h2 className="mt-4 text-[28px] font-bold leading-tight tracking-tight md:text-[32px]">{course.title}</h2>
+            {total > 0 && (
+              <p className="mt-2 text-[15px] text-white/85">
+                Aula {position} de {total}
+                {course.nextLesson?.title ? ` · ${course.nextLesson.title}` : ''}
+              </p>
+            )}
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <button
+                type="button"
+                onClick={() => onContinue(course)}
+                disabled={opening}
+                className="theme-primary-bg flex h-12 items-center gap-2.5 rounded-xl px-6 text-[15px] font-bold text-[var(--theme-on-primary)] transition hover:brightness-105 disabled:opacity-70"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                {opening ? 'Abrindo...' : percent > 0 ? 'Continuar aula' : 'Começar curso'}
+              </button>
+              {total > 0 && (
+                <div className="w-[176px]">
+                  <div className="flex items-center justify-between text-xs text-white/85">
+                    <span>{done} de {total} aulas concluídas</span>
+                    <span className="font-bold text-white">{percent}%</span>
+                  </div>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/20">
+                    <div className="h-full rounded-full bg-[var(--theme-primary)]" style={{ width: `${percent}%` }} />
+                  </div>
+                </div>
+              )}
             </div>
-
-            {/* Title display */}
+          </>
+        ) : (
+          <>
+            {/* Sem curso em andamento: textos de boas-vindas personalizados pelo produtor */}
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--theme-primary)]">
+              <Sparkles className="h-[18px] w-[18px]" />
+              {theme.memberAreaTitle}
+            </p>
             <div
-              className="theme-gradient-text text-3xl md:text-5xl font-extrabold tracking-tight max-w-2xl leading-[1.125] drop-shadow [&_h1]:text-inherit [&_h2]:text-inherit [&_h3]:text-inherit [&_p]:text-inherit"
+              className="mt-4 text-[28px] font-bold leading-tight tracking-tight md:text-[32px] [&_*]:text-inherit"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(theme.primaryDescription) }}
             />
-
             <div
-              className="text-sm md:text-base text-gray-400 max-w-xl leading-relaxed [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-5 [&_ol]:pl-5 [&_li]:my-1 [&_a]:underline"
+              className="mt-3 text-[15px] leading-relaxed text-white/80 [&_a]:underline [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5"
               dangerouslySetInnerHTML={{ __html: sanitizeHtml(theme.secondaryDescription) }}
             />
-
-            <div className="w-full max-w-lg pt-4 relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-                <Search className="w-4.5 h-4.5 text-gray-400" />
-              </div>
-              <input
-                type="text"
-                value={searchVal}
-                onChange={handleSearch}
-                placeholder="Busque aulas, tecnologias ou instrutores... (Ex: React, Go, SQL)"
-                className="w-full bg-[#0e1424]/60 backdrop-blur-md text-white border border-[#1b253b] rounded-2xl pl-10 pr-4 py-3 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition-all placeholder-gray-500 shadow-xl"
-              />
-            </div>
-
-          </div>
-
-          <div className="lg:col-span-5 hidden lg:block">
-            <div className="relative mx-auto max-w-sm">
-              <div className="theme-gradient absolute -inset-1.5 rounded-3xl blur opacity-25 transition duration-1000" />
-              <div className="relative space-y-3 rounded-[24px] border border-[#1a2333] bg-[#0b101e] p-5 shadow-2xl">
-                {[
-                  { icon: BookOpen, title: 'Catálogo sincronizado', text: 'Cursos retornados pela API da sua conta.' },
-                  { icon: BarChart3, title: 'Progresso real', text: 'Percentuais e acessos vindos do backend.' },
-                  { icon: ShieldCheck, title: 'Acesso autenticado', text: 'Dados protegidos pelo seu token de sessão.' },
-                ].map(({ icon: Icon, title, text }) => (
-                  <div key={title} className="flex items-center gap-4 rounded-2xl border border-[#1b253b] bg-[#0e1424] p-4">
-                    <div className="theme-primary-text rounded-xl bg-white/5 p-2.5">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <p className="text-xs font-extrabold text-gray-200">{title}</p>
-                      <p className="mt-1 text-[10px] leading-4 text-gray-500">{text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-        </div>
+          </>
+        )}
       </div>
     </section>
   );

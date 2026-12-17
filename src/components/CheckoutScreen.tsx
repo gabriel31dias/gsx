@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { EMPTY_CARD, cardPayload, maskCardNumber, maskExpiration, type SubscriptionResult } from '../lib/card';
 
 const API_BASE_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '');
-const DEFAULT_LOGIN_WALLPAPER = '/default-login-wallpaper.png';
+const DEFAULT_LOGIN_WALLPAPER = '/login-trevofy.png';
 
 // ponytail: mesma resolução de id do AuthContext (?id= ou primeiro segmento do path)
 const producerId =
@@ -217,18 +217,18 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     required = true,
   ) => (
     <label className="block">
-      <span className="mb-1 block text-[11px] font-bold text-gray-300">{label}</span>
+      <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">{label}</span>
       <input
         type={type}
         value={form[key]}
         onChange={update(key)}
         required={required}
-        className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+        className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
       />
     </label>
   );
   const loginWallpaper = theme.loginWallpaperUrl || DEFAULT_LOGIN_WALLPAPER;
-  const secondaryButtonClass = 'flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#202b42] px-4 py-2.5 text-sm font-bold text-gray-300 transition hover:border-indigo-500/50 hover:bg-white/5 hover:text-white';
+  const secondaryButtonClass = 'flex flex-1 items-center justify-center gap-2 rounded-xl border border-[var(--theme-border)] px-4 py-2.5 text-sm font-bold text-[var(--theme-text)] transition hover:border-[var(--theme-primary)]/50 hover:bg-white/5 hover:text-[var(--theme-text)]';
   const primaryButtonClass = 'theme-gradient flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-extrabold transition hover:brightness-110';
   const stepBack = () => {
     if (step === 'address') setStep('personal');
@@ -237,7 +237,7 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
     else onBack();
   };
   const stepIndicator = (
-    <ol className="mb-4 flex w-full items-center justify-between border-b border-[#1b253b] pb-3 text-[9px] font-bold uppercase tracking-wider">
+    <ol className="mb-4 flex w-full items-center justify-between border-b border-[var(--theme-border)] pb-3 text-[9px] font-bold uppercase tracking-wider">
       {[
         { key: 'personal', label: 'Dados' },
         { key: 'address', label: 'Endereço' },
@@ -249,12 +249,12 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
           <li key={key} className="flex items-center gap-1.5">
             <span
               className={`flex h-5 w-5 items-center justify-center rounded-full border text-[9px] ${
-                active ? 'border-indigo-500 bg-indigo-500/20 text-indigo-300' : 'border-[#202b42] text-gray-600'
+                active ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)]/20 text-[var(--theme-primary)]' : 'border-[var(--theme-border)] text-[var(--theme-muted-text)]'
               }`}
             >
               {index + 1}
             </span>
-            <span className={active ? 'text-gray-300' : 'text-gray-600'}>{label}</span>
+            <span className={active ? 'text-[var(--theme-text)]' : 'text-[var(--theme-muted-text)]'}>{label}</span>
           </li>
         );
       })}
@@ -262,15 +262,13 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
   );
 
   return (
-    <main className="theme-background relative min-h-screen overflow-hidden text-white selection:text-white">
+    <main className="theme-background relative min-h-screen overflow-hidden text-[var(--theme-text)] selection:text-[var(--theme-text)]">
       <div className="pointer-events-none absolute inset-0">
-        <div className="theme-glow-primary absolute -left-32 top-[-10rem] h-[30rem] w-[30rem] rounded-full opacity-20 blur-[140px]" />
-        <div className="theme-glow-secondary absolute -bottom-44 right-[-8rem] h-[34rem] w-[34rem] rounded-full opacity-15 blur-[150px]" />
         <div className="login-grid absolute inset-0 opacity-30" />
       </div>
 
       <div className="relative z-10 grid min-h-screen lg:grid-cols-[1.05fr_0.95fr]">
-        <section className="relative hidden overflow-hidden border-r border-[#1b253b]/60 lg:block">
+        <section className="relative hidden overflow-hidden border-r border-[var(--theme-border)]/60 lg:block">
           <img
             src={loginWallpaper}
             alt=""
@@ -278,8 +276,8 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             aria-hidden="true"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-[#070a13]/45" />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#070a13]/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/10 via-transparent to-[var(--theme-background)]/45" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--theme-background)]/45" />
         </section>
 
         <section className="flex min-h-screen items-center justify-center px-5 py-3 sm:px-8 lg:py-4">
@@ -287,28 +285,28 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             <BrandLogo compact showSubtitle={false} className="mb-4 lg:hidden" />
 
             {step === 'pix' && subscription && !paid ? (
-          <div className="rounded-[28px] border border-[#1b253b] bg-[#0b101e]/90 p-7 text-center">
-            <Loader2 className="mx-auto mb-3 h-10 w-10 animate-spin text-indigo-400" />
+          <div className="rounded-[28px] border border-[var(--theme-border)] bg-[var(--theme-surface-2)]/90 p-7 text-center">
+            <Loader2 className="mx-auto mb-3 h-10 w-10 animate-spin text-[var(--theme-primary)]" />
             <h2 className="text-xl font-extrabold">Confirmando com a operadora…</h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-[var(--theme-muted-text)]">
               Assinatura registrada no cartão {subscription.card.brand?.toUpperCase()} •••• {subscription.card.last4}.
               Assim que a operadora aprovar, seu acesso é liberado automaticamente.
             </p>
             <button
               type="button"
               onClick={onBack}
-              className="mx-auto mt-6 flex items-center gap-2 rounded-xl border border-[#202b42] px-6 py-3 text-sm font-bold text-gray-300"
+              className="mx-auto mt-6 flex items-center gap-2 rounded-xl border border-[var(--theme-border)] px-6 py-3 text-sm font-bold text-[var(--theme-text)]"
             >
               Ir para o login
             </button>
           </div>
         ) : step === 'pix' && paid ? (
-          <div className="rounded-[28px] border border-emerald-500/30 bg-[#0b101e]/90 p-7 text-center">
+          <div className="rounded-[28px] border border-emerald-500/30 bg-[var(--theme-surface-2)]/90 p-7 text-center">
             <CheckCircle2 className="mx-auto mb-3 h-12 w-12 text-emerald-400" />
             <h2 className="text-2xl font-extrabold">
               {freeSelected ? 'Cadastro concluído!' : subscription ? 'Assinatura ativa!' : 'Pagamento confirmado!'}
             </h2>
-            <p className="mt-2 text-sm text-gray-400">
+            <p className="mt-2 text-sm text-[var(--theme-muted-text)]">
               {freeSelected
                 ? 'Seu plano gratuito já está ativo. Confirme seu e-mail e faça login para entrar na plataforma.'
                 : subscription
@@ -316,8 +314,8 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                   : 'Seu acesso foi liberado. Faça login com seu e-mail para entrar na plataforma.'}
             </p>
             {subscription && (
-              <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-xl border border-[#202b42] bg-[#0e1626] px-3 py-2 font-mono text-xs text-gray-300">
-                <CreditCard className="h-3.5 w-3.5 text-indigo-400" />
+              <p className="mx-auto mt-4 inline-flex items-center gap-2 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3 py-2 font-mono text-xs text-[var(--theme-text)]">
+                <CreditCard className="h-3.5 w-3.5 text-[var(--theme-primary)]" />
                 {subscription.card.brand?.toUpperCase()} •••• {subscription.card.last4} · val. {subscription.card.expiration}
               </p>
             )}
@@ -330,10 +328,10 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             </button>
           </div>
         ) : step === 'pix' && pix ? (
-          <div className="rounded-3xl border border-[#1b253b] bg-[#0b101e]/90 p-4 text-center sm:p-5">
-            <QrCode className="mx-auto mb-2 h-7 w-7 text-indigo-400" />
+          <div className="rounded-3xl border border-[var(--theme-border)] bg-[var(--theme-surface-2)]/90 p-4 text-center sm:p-5">
+            <QrCode className="mx-auto mb-2 h-7 w-7 text-[var(--theme-primary)]" />
             <h2 className="text-xl font-extrabold leading-tight">Pague com PIX para liberar o acesso</h2>
-            <p className="mt-1.5 text-xs leading-relaxed text-gray-500">
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--theme-muted-text)]">
               Escaneie o QR Code ou copie o código abaixo. Seu acesso é liberado após a confirmação do pagamento.
             </p>
 
@@ -343,7 +341,7 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               src={`https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${encodeURIComponent(pix.qrcode)}`}
             />
 
-            <div className="max-h-20 overflow-y-auto break-all rounded-xl border border-[#202b42] bg-[#0e1626] p-2.5 text-left font-mono text-[10px] leading-relaxed text-gray-300">
+            <div className="max-h-20 overflow-y-auto break-all rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] p-2.5 text-left font-mono text-[10px] leading-relaxed text-[var(--theme-text)]">
               {pix.qrcode}
             </div>
             <button
@@ -354,21 +352,21 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               {copied ? 'Copiado!' : 'Copiar código PIX'}
             </button>
-            <p className="mt-3 flex items-center justify-center gap-2 text-[11px] text-gray-400">
+            <p className="mt-3 flex items-center justify-center gap-2 text-[11px] text-[var(--theme-muted-text)]">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               Aguardando confirmação do pagamento...
             </p>
             {pix.expiration_date && (
-              <p className="mt-2 text-[10px] text-gray-500">
+              <p className="mt-2 text-[10px] text-[var(--theme-muted-text)]">
                 Expira em {new Date(pix.expiration_date).toLocaleString('pt-BR')}
               </p>
             )}
           </div>
         ) : step === 'plans' ? (
-          <div className="rounded-3xl border border-[#1b253b] bg-[#0b101e]/90 p-5 sm:p-6">
+          <div className="rounded-3xl border border-[var(--theme-border)] bg-[var(--theme-surface-2)]/90 p-5 sm:p-6">
             {stepIndicator}
             <h2 className="mb-1 text-xl font-extrabold">Escolha seu plano</h2>
-            <p className="mb-4 text-xs text-gray-500">
+            <p className="mb-4 text-xs text-[var(--theme-muted-text)]">
               {freeSelected
                 ? 'Plano gratuito: seu acesso é liberado na hora, sem pagamento.'
                 : 'Selecione um plano para gerar o PIX de pagamento.'}
@@ -376,15 +374,15 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
 
             <div className="space-y-2">
               {plans.length === 0 && (
-                <p className="text-sm text-gray-500">Nenhum plano disponível no momento.</p>
+                <p className="text-sm text-[var(--theme-muted-text)]">Nenhum plano disponível no momento.</p>
               )}
               {plans.map((plan) => (
                 <label
                   key={plan.id}
                   className={`flex cursor-pointer items-center justify-between rounded-xl border px-3.5 py-3 text-sm transition ${
                     planId === plan.id
-                      ? 'border-indigo-500 bg-indigo-500/10'
-                      : 'border-[#202b42] bg-[#0e1626]'
+                      ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)]/10'
+                      : 'border-[var(--theme-border)] bg-[var(--theme-surface)]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
@@ -397,11 +395,11 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                     <span>
                       <span className="block font-bold">{plan.name}</span>
                       {plan.description && (
-                        <span className="block text-xs text-gray-500">{plan.description}</span>
+                        <span className="block text-xs text-[var(--theme-muted-text)]">{plan.description}</span>
                       )}
                     </span>
                   </span>
-                  <span className="font-mono text-gray-300">
+                  <span className="font-mono text-[var(--theme-text)]">
                     {isFreePlan(plan) ? 'Gratuito' : brl(plan.price)}
                   </span>
                 </label>
@@ -411,7 +409,7 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             {/* Forma de pagamento: só faz sentido em plano pago. */}
             {!freeSelected && planId && (
               <div className="mt-5">
-                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">Forma de pagamento</p>
+                <p className="mb-2 text-[11px] font-bold uppercase tracking-wider text-[var(--theme-muted-text)]">Forma de pagamento</p>
                 <div className="grid grid-cols-2 gap-2">
                   {([
                     { id: 'pix', label: 'PIX', hint: 'Pagamento único', Icon: QrCode },
@@ -422,13 +420,13 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                       type="button"
                       onClick={() => setPaymentMethod(id)}
                       className={`rounded-xl border px-3 py-2.5 text-left transition ${
-                        paymentMethod === id ? 'border-indigo-500 bg-indigo-500/10' : 'border-[#202b42] bg-[#0e1626]'
+                        paymentMethod === id ? 'border-[var(--theme-primary)] bg-[var(--theme-primary)]/10' : 'border-[var(--theme-border)] bg-[var(--theme-surface)]'
                       }`}
                     >
-                      <span className="flex items-center gap-2 text-sm font-bold text-white">
+                      <span className="flex items-center gap-2 text-sm font-bold text-[var(--theme-text)]">
                         <Icon className="h-4 w-4" /> {label}
                       </span>
-                      <span className="mt-0.5 block text-[11px] text-gray-500">{hint}</span>
+                      <span className="mt-0.5 block text-[11px] text-[var(--theme-muted-text)]">{hint}</span>
                     </button>
                   ))}
                 </div>
@@ -470,17 +468,17 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
         ) : step === 'card' ? (
           <form
             onSubmit={(event) => { event.preventDefault(); submitCheckout('card'); }}
-            className="rounded-3xl border border-[#1b253b] bg-[#0b101e]/90 p-5 sm:p-6"
+            className="rounded-3xl border border-[var(--theme-border)] bg-[var(--theme-surface-2)]/90 p-5 sm:p-6"
           >
             {stepIndicator}
             <h2 className="mb-1 text-xl font-extrabold">Dados do cartão</h2>
-            <p className="mb-4 text-xs text-gray-500">
+            <p className="mb-4 text-xs text-[var(--theme-muted-text)]">
               {selectedPlan ? `${brl(selectedPlan.price)} por mês, renovação automática.` : 'Assinatura mensal com renovação automática.'}
             </p>
 
             <div className="space-y-2.5">
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-gray-300">Número do cartão</span>
+                <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">Número do cartão</span>
                 <input
                   value={card.number}
                   onChange={(e) => setCard((prev) => ({ ...prev, number: maskCardNumber(e.target.value) }))}
@@ -489,25 +487,25 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                   placeholder="0000 0000 0000 0000"
                   required
                   minLength={13}
-                  className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 font-mono text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 font-mono text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                 />
               </label>
 
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-gray-300">Nome impresso no cartão</span>
+                <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">Nome impresso no cartão</span>
                 <input
                   value={card.holderName}
                   onChange={(e) => setCard((prev) => ({ ...prev, holderName: e.target.value.toUpperCase() }))}
                   autoComplete="cc-name"
                   placeholder="FULANO DE TAL"
                   required
-                  className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 text-sm uppercase text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                  className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 text-sm uppercase text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                 />
               </label>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-bold text-gray-300">Validade</span>
+                  <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">Validade</span>
                   <input
                     value={card.expiration}
                     onChange={(e) => setCard((prev) => ({ ...prev, expiration: maskExpiration(e.target.value) }))}
@@ -516,11 +514,11 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                     placeholder="MM/AAAA"
                     required
                     pattern="\d{2}/\d{2}(\d{2})?"
-                    className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 font-mono text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 font-mono text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-bold text-gray-300">CVV</span>
+                  <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">CVV</span>
                   <input
                     value={card.cvv}
                     onChange={(e) => setCard((prev) => ({ ...prev, cvv: e.target.value.replace(/\D/g, '').slice(0, 4) }))}
@@ -529,13 +527,13 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                     placeholder="123"
                     required
                     minLength={3}
-                    className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 font-mono text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 font-mono text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                   />
                 </label>
               </div>
             </div>
 
-            <p className="mt-3 flex items-start gap-1.5 text-[11px] text-gray-500">
+            <p className="mt-3 flex items-start gap-1.5 text-[11px] text-[var(--theme-muted-text)]">
               <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-emerald-400" />
               Os dados do cartão vão direto para a operadora. Guardamos apenas a bandeira, os 4 últimos dígitos e a validade.
             </p>
@@ -562,14 +560,14 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             </div>
           </form>
         ) : step === 'address' ? (
-          <form onSubmit={goTo('plans')} className="rounded-3xl border border-[#1b253b] bg-[#0b101e]/90 p-4 sm:p-5">
+          <form onSubmit={goTo('plans')} className="rounded-3xl border border-[var(--theme-border)] bg-[var(--theme-surface-2)]/90 p-4 sm:p-5">
             {stepIndicator}
             <h2 className="mb-1 text-xl font-extrabold">Endereço</h2>
-            <p className="mb-3 text-xs text-gray-500">Informe o CEP para completar automaticamente.</p>
+            <p className="mb-3 text-xs text-[var(--theme-muted-text)]">Informe o CEP para completar automaticamente.</p>
 
             <div className="space-y-2.5">
               <label className="block">
-                <span className="mb-1 block text-[11px] font-bold text-gray-300">CEP</span>
+                <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">CEP</span>
                 <span className="relative block">
                   <input
                     type="text"
@@ -580,10 +578,10 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                     maxLength={9}
                     placeholder="00000-000"
                     aria-busy={isCepLoading}
-                    className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 pr-10 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 pr-10 text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                   />
                   {isCepLoading && (
-                    <Loader2 className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-indigo-400" />
+                    <Loader2 className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 animate-spin text-[var(--theme-primary)]" />
                   )}
                 </span>
                 {cepMessage && (
@@ -619,10 +617,10 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
             </div>
           </form>
         ) : (
-          <form onSubmit={goTo('address')} className="rounded-3xl border border-[#1b253b] bg-[#0b101e]/90 p-4 sm:p-5">
+          <form onSubmit={goTo('address')} className="rounded-3xl border border-[var(--theme-border)] bg-[var(--theme-surface-2)]/90 p-4 sm:p-5">
             {stepIndicator}
             <h2 className="mb-1 text-xl font-extrabold">Dados pessoais</h2>
-            <p className="mb-3 text-xs text-gray-500">Preencha seus dados para criar a conta.</p>
+            <p className="mb-3 text-xs text-[var(--theme-muted-text)]">Preencha seus dados para criar a conta.</p>
 
             <div className="grid gap-2.5 sm:grid-cols-2">
               <div className="sm:col-span-2">
@@ -633,7 +631,7 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
               {field('CPF', 'cpf')}
               <div className="grid gap-2.5 sm:col-span-2 sm:grid-cols-2">
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-bold text-gray-300">Senha de acesso</span>
+                  <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">Senha de acesso</span>
                   <span className="relative block">
                     <input
                       type={showPassword ? 'text' : 'password'}
@@ -643,20 +641,20 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                       minLength={6}
                       autoComplete="new-password"
                       placeholder="Mínimo 6 caracteres"
-                      className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 pr-11 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 pr-11 text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((current) => !current)}
                       aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-200"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--theme-muted-text)] transition hover:text-[var(--theme-text)]"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
                   </span>
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-[11px] font-bold text-gray-300">Confirmar senha</span>
+                  <span className="mb-1 block text-[11px] font-bold text-[var(--theme-text)]">Confirmar senha</span>
                   <span className="relative block">
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -666,13 +664,13 @@ export const CheckoutScreen: React.FC<{ onBack: () => void }> = ({ onBack }) => 
                       minLength={6}
                       autoComplete="new-password"
                       placeholder="Digite a senha novamente"
-                      className="w-full rounded-xl border border-[#202b42] bg-[#0e1626] px-3.5 py-2 pr-11 text-sm text-white outline-none transition placeholder:text-gray-600 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                      className="w-full rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-3.5 py-2 pr-11 text-sm text-[var(--theme-text)] outline-none transition placeholder:text-[var(--theme-muted-text)] focus:border-[var(--theme-primary)] focus:ring-2 focus:ring-[var(--theme-primary)]/20"
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword((current) => !current)}
                       aria-label={showConfirmPassword ? 'Ocultar confirmação de senha' : 'Mostrar confirmação de senha'}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-500 transition hover:text-gray-200"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--theme-muted-text)] transition hover:text-[var(--theme-text)]"
                     >
                       {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
